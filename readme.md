@@ -55,7 +55,7 @@ pip install sentinel-framework
 ### Install from Source (Development)
 
 ```bash
-git clone [https://github.com/yourusername/sentinel.git](https://github.com/yourusername/sentinel.git)
+git clone [https://github.com/iamaqdas/sentinel.git](https://github.com/iamaqdas/sentinel.git)
 cd sentinel
 pip install -e .
 
