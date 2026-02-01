@@ -1,7 +1,13 @@
 from setuptools import setup, find_packages
+from pathlib import Path
 
+# 1. Read the README.md file
+this_directory = Path(__file__).parent
+long_description = (this_directory / "README.md").read_text(encoding="utf-8")
+
+# 2. Setup the package
 setup(
-    name="sentinel_core",
+    name="anti_sentinel",
     version="0.1.0",
     packages=find_packages(),
     include_package_data=True,
@@ -22,4 +28,6 @@ setup(
         "mkdocs-material",
         "mkdocstrings[python]"
     ],
+    long_description=long_description,
+    long_description_content_type="text/markdown",
 )

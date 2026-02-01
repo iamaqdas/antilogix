@@ -48,7 +48,7 @@ Built on top of **FastAPI** and **Uvicorn**, Sentinel provides a structured "fra
 ### Install via pip
 
 ```bash
-pip install sentinel-framework
+pip install anti-sentinel
 
 ```
 
