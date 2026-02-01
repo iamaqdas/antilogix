@@ -1,0 +1,30 @@
+# --- Python & Environment ---
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+env/
+
+# --- Build & Distribution ---
+build/
+dist/
+*.egg-info/
+*.egg
+
+# --- Sentinel Framework Artifacts ---
+# We ignore the baked HTML because 'build_package.py' generates it
+sentinel_core/static/docs/
+sentinel_metrics.db
+
+# --- Documentation ---
+# Ignore the generated site, keep the source 'docs/'
+site/
+
+# --- IDEs ---
+.vscode/
+.idea/
+
+# --- Mac/Windows System Files ---
+.DS_Store
+Thumbs.db

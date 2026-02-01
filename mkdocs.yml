@@ -1,0 +1,29 @@
+site_name: Sentinel Framework
+site_description: The Agentic AI Framework for Python.
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: cyan
+  features:
+    - navigation.expand
+    - content.code.copy
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+
+nav:
+  - Home: index.md
+  - User Guides:
+      - Initial Setup: guides/setup.md
+      - Creating Agents: guides/agents.md
+      - Using Memory: guides/memory.md
+      - Async & Queues: guides/async.md
+  - API Reference:
+      - Base Agent: reference/agents.md
+      - Workflows: reference/workflows.md
+      - Queue Service: reference/queues.md
