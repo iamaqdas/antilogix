@@ -12,10 +12,10 @@ dist/
 *.egg-info/
 *.egg
 
-# --- Sentinel Framework Artifacts ---
+# --- Antilogix Framework Artifacts ---
 # We ignore the baked HTML because 'build_package.py' generates it
-sentinel_core/static/docs/
-sentinel_metrics.db
+antilogix/static/docs/
+antilogix_metrics.db
 
 # --- Documentation ---
 # Ignore the generated site, keep the source 'docs/'

@@ -1,5 +1,5 @@
 
-# Welcome to My Sentinel App
+# Welcome to My Antilogix App
 
 This is the internal documentation for the application.
 

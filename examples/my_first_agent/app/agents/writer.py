@@ -1,4 +1,4 @@
-from sentinel_core.agents.base import BaseAgent
+from antilogix.agents.base import BaseAgent
 
 # 1. Define a dummy tool
 def get_current_weather(location: str):

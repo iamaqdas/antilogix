@@ -1,8 +1,8 @@
-# 🛡️ Sentinel Framework
+# 🛡️ Antilogix Framework
 
-**Sentinel** is a production-ready, async-first Python framework designed for building "Agentic" AI applications. It bridges the gap between simple LLM scripts and complex, scalable backend systems.
+**Antilogix** is a production-ready, async-first Python framework designed for building "Agentic" AI applications. It bridges the gap between simple LLM scripts and complex, scalable backend systems.
 
-Built on top of **FastAPI** and **Uvicorn**, Sentinel provides a structured "framework" experience (similar to Laravel, Next.js, or Django) specifically tailored for AI Agents.
+Built on top of **FastAPI** and **Uvicorn**, Antilogix provides a structured "framework" experience (similar to Laravel, Next.js, or Django) specifically tailored for AI Agents.
 
 ---
 
@@ -13,7 +13,7 @@ Built on top of **FastAPI** and **Uvicorn**, Sentinel provides a structured "fra
 3. [Quick Start](#-quick-start)
 4. [Project Structure](#-project-structure)
 5. [CLI Commands](#-cli-commands)
-6. [Configuration](#-configuration)
+6. [Framework Configurations](#-framework-configurations)
 7. [Core Concepts](#-core-concepts)
     - [Agents](#1-agents)
     - [Tools (Function Calling)](#2-tools-function-calling)
@@ -48,15 +48,15 @@ Built on top of **FastAPI** and **Uvicorn**, Sentinel provides a structured "fra
 ### Install via pip
 
 ```bash
-pip install anti-sentinel
+pip install antilogix
 
 ```
 
 ### Install from Source (Development)
 
 ```bash
-git clone [https://github.com/iamaqdas/sentinel.git](https://github.com/iamaqdas/sentinel.git)
-cd sentinel
+git clone [https://github.com/iamaqdas/antilogix.git](https://github.com/iamaqdas/antilogix.git)
+cd antilogix
 pip install -e .
 
 ```
@@ -66,10 +66,10 @@ pip install -e .
 ## ⚡ Quick Start
 
 1. **Create a New Project**
-Sentinel comes with a CLI tool to scaffold your application structure.
+Antilogix comes with a CLI tool to scaffold your application structure.
 
 ```bash
-sentinel new my_agent_app
+antilogix new my_agent_app
 cd my_agent_app
 
 ```
@@ -102,12 +102,12 @@ python main.py
 
 ## 📂 Project Structure
 
-When you run `sentinel new`, the following structure is created. Understanding this is key to using the framework.
+When you run `antilogix new`, the following structure is created. Understanding this is key to using the framework.
 
 ```text
 my_agent_app/
 ├── .env                 # API Keys and Secrets (Do not commit to Git)
-├── sentinel.yaml        # Main Configuration (LLM model, Memory settings)
+├── antilogix.yaml        # Main Configuration (LLM model, Memory settings)
 ├── main.py              # Application Entry Point
 ├── Dockerfile           # (Generated via CLI) for deployment
 │
@@ -127,24 +127,24 @@ my_agent_app/
 
 ## 💻 CLI Commands
 
-Sentinel includes a CLI tool `sentinel` to help you manage your project.
+Antilogix includes a CLI tool `antilogix` to help you manage your project.
 
 | Command | Description |
 | --- | --- |
-| `sentinel new <name>` | Scaffolds a completely new Sentinel project in a folder named `<name>`. |
-| `sentinel docker` | Generates a production-ready `Dockerfile` and `.dockerignore` in your project root. |
-| `sentinel help` | Shows the help menu and available commands. |
+| `antilogix new <name>` | Scaffolds a completely new Antilogix project in a folder named `<name>`. |
+| `antilogix docker` | Generates a production-ready `Dockerfile` and `.dockerignore` in your project root. |
+| `antilogix help` | Shows the help menu and available commands. |
 
 ---
 
-## ⚙️ Configuration
+## ⚙️ Framework Configurations
 
-### `sentinel.yaml`
+### `antilogix.yaml`
 
 This file controls the behavior of the framework components.
 
 ```yaml
-app_name: "My Sentinel App"
+app_name: "My Antilogix App"
 version: "1.0.0"
 debug: true
 
@@ -174,7 +174,7 @@ Agents are the primary workers. They inherit from `BaseAgent`.
 **Example:** `app/agents/writer.py`
 
 ```python
-from sentinel_core.agents.base import BaseAgent
+from antilogix.agents.base import BaseAgent
 
 class ContentWriterAgent(BaseAgent):
     def __init__(self, **kwargs):
@@ -215,7 +215,7 @@ agent.register_tool(get_stock_price)
 
 ### 3. Memory (Persistent Context)
 
-Sentinel uses **Mem0** to store user facts. This happens automatically if `memory` is configured in `sentinel.yaml`.
+Antilogix uses **Mem0** to store user facts. This happens automatically if `memory` is configured in `antilogix.yaml`.
 
 - **Saving:** Every user interaction is saved to the cloud.
 - **Retrieving:** Before answering, the Agent searches Memory for relevant context (e.g., "User likes concise answers") and injects it into the prompt.
@@ -227,7 +227,7 @@ Chain multiple agents together for complex tasks.
 **Example:** `app/workflows/news_flow.py`
 
 ```python
-from sentinel_core.workflows.engine import Workflow
+from antilogix.workflows.engine import Workflow
 from app.agents.researcher import ResearcherAgent
 from app.agents.writer import ContentWriterAgent
 
@@ -255,10 +255,13 @@ For tasks that take longer than 30 seconds (e.g., generating a book), use the Qu
 **Pushing a Job:**
 
 ```python
-from sentinel_core.services.queue import QueueService
+from antilogix.services.queue import QueueService
 
 queue = QueueService.get_instance()
-job_id = await queue.push({"topic": "Write a book about AI"})
+job_id = await queue.push({
+    "target": "app.agents.writer.ContentWriterAgent",
+    "kwargs": {"topic": "Write a book about AI"}
+})
 
 ```
 
@@ -268,7 +271,7 @@ job_id = await queue.push({"topic": "Write a book about AI"})
 
 ## 📊 Observability & Dashboard
 
-Sentinel includes a built-in Metrics Dashboard.
+Antilogix includes a built-in Metrics Dashboard.
 
 - **URL:** `http://127.0.0.1:8000/dashboard`
 - **Features:**
@@ -283,7 +286,7 @@ Sentinel includes a built-in Metrics Dashboard.
 1. **Generate Configuration:**
 
 ```bash
-sentinel docker
+antilogix docker
 
 ```
 
@@ -291,13 +294,13 @@ sentinel docker
 2. **Build Image:**
 
 ```bash
-docker build -t my_sentinel_app .
+docker build -t my_antilogix_app .
 
 ```
 
 1. **Run Container:**
 
 ```bash
-docker run -p 8000:8000 --env-file .env my_sentinel_app
+docker run -p 8000:8000 --env-file .env my_antilogix_app
 
 ```

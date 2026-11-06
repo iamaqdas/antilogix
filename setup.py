@@ -7,8 +7,8 @@ long_description = (this_directory / "README.md").read_text(encoding="utf-8")
 
 # 2. Setup the package
 setup(
-    name="anti_sentinel",
-    version="0.1.0",
+    name="antilogix",
+    version="0.1.5",
     packages=find_packages(),
     include_package_data=True,
     install_requires=[
@@ -30,4 +30,9 @@ setup(
     ],
     long_description=long_description,
     long_description_content_type="text/markdown",
+    entry_points={
+        'console_scripts': [
+            'antilogix=antilogix.cli:app',
+        ],
+    },
 )

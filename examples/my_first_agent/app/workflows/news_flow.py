@@ -1,4 +1,4 @@
-from sentinel_core.workflows.engine import Workflow
+from antilogix.workflows.engine import Workflow
 from app.agents.researcher import ResearcherAgent
 from app.agents.writer import ContentWriterAgent
 

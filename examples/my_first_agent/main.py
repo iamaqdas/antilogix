@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from sentinel_core.core import SentinelApp
+from antilogix.core import AntilogixApp
 
 # 1. FORCE LOAD the .env file immediately
 # This ensures keys are available before any Framework code runs.
@@ -12,8 +12,8 @@ print(f"🔍 DEBUG: Loaded MEM0 Key? {'✅ YES' if mem0_key else '❌ NO'}")
 # ------------------------------------------------------------------
 
 # 2. Initialize the framework
-# Now SentinelApp will definitely see the keys.
-app = SentinelApp(config_file="sentinel.yaml")
+# Now AntilogixApp will definitely see the keys.
+app = AntilogixApp(config_file="antilogix.yaml")
 
 if __name__ == "__main__":
     app.boot()

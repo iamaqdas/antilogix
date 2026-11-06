@@ -1,9 +1,9 @@
-site_name: Sentinel Framework
+site_name: Antilogix Framework
 site_description: The Agentic AI Framework for Python.
 theme:
   name: material
   palette:
-    primary: indigo
+    primary: teal
     accent: cyan
   features:
     - navigation.expand
