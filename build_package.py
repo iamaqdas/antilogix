@@ -4,11 +4,11 @@ import subprocess
 from pathlib import Path
 
 def build():
-    print("🔨 Building Sentinel Framework...")
+    print("🔨 Building Antilogix Framework...")
 
     # 1. Paths
     root = Path.cwd()
-    core_static = root / "sentinel_core" / "static" / "docs"
+    core_static = root / "antilogix" / "static" / "docs"
     
     # 2. Clean old docs
     if core_static.exists():
@@ -16,7 +16,7 @@ def build():
     
     # 3. Build Docs using MkDocs
     # We build directly into the package folder!
-    print("📚 Baking documentation into sentinel_core...")
+    print("📚 Baking documentation into antilogix...")
     subprocess.run(
         ["mkdocs", "build", "-f", "mkdocs.yml", "-d", str(core_static)], 
         check=True

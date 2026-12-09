@@ -1,19 +1,19 @@
-# Sentinel Framework
+# Antilogix Framework
 
-Sentinel is an async-first Python framework for building production-ready AI Agents. It provides the scaffolding, memory, and tooling needed to take an LLM script and turn it into a scalable web application.
+Antilogix is an async-first Python framework for building production-ready AI Agents. It provides the scaffolding, memory, and tooling needed to take an LLM script and turn it into a scalable web application.
 
 ## Quick Start
 
 ### 1. Installation
 
 ```bash
-pip install sentinel-framework
+pip install antilogix
 ```
 
 ### 2. Create a Project
 
 ```bash
-sentinel new my_ai_app
+antilogix new my_ai_app
 cd my_ai_app
 ```
 
@@ -24,6 +24,8 @@ Open `.env` and add your keys:
 ```ini
 GEMINI_API_KEY=AIza...
 OPENAI_API_KEY=sk-...
+GROQ_API_KEY=gsk_...
+ANTHROPIC_API_KEY=sk-ant-...
 MEM0_API_KEY=m0-...
 ```
 
@@ -45,15 +47,15 @@ Visit `http://127.0.0.1:8000/dashboard` to verify it's running.
 - Redis (optional, for async queues)
 - API key for at least one LLM provider
 
-### Configuration File (`sentinel.yaml`)
+### Configuration File (`antilogix.yaml`)
 
 ```yaml
 app_name: "My Financial Agent"
 debug: true
 
 llm:
-  provider: "gemini" # or "openai"
-  model: "gemini-1.5-flash"
+  provider: "gemini" # "openai", "gemini", "groq", "claude", "ollama", "deepseek"
+  model: "gemini-2.5-flash"
   temperature: 0.7
 
 memory:
@@ -66,6 +68,8 @@ memory:
 ```ini
 OPENAI_API_KEY=sk-...
 GEMINI_API_KEY=AIza...
+GROQ_API_KEY=gsk_...
+ANTHROPIC_API_KEY=sk-ant-...
 MEM0_API_KEY=m0-xxx
 ```
 
@@ -76,7 +80,7 @@ MEM0_API_KEY=m0-xxx
 Agents combine an LLM brain with instructions and tools.
 
 ```python
-from sentinel_core.agents.base import BaseAgent
+from antilogix.agents.base import BaseAgent
 
 class SupportAgent(BaseAgent):
     def _set_system_prompt(self, context_notes=None):
@@ -107,10 +111,10 @@ response = await agent.think("Where is my order #123?")
 
 ## Memory
 
-Sentinel integrates with Mem0 for long-term memory.
+Antilogix integrates with Mem0 for long-term memory.
 
 ```python
-from sentinel_core.container import ServiceContainer
+from antilogix.container import ServiceContainer
 
 container = ServiceContainer.get_instance()
 memory = container.get_memory()
@@ -127,7 +131,7 @@ For long-running tasks, use the job queue.
 
 ```python
 from fastapi import APIRouter
-from sentinel_core.services.queue import QueueService
+from antilogix.services.queue import QueueService
 
 router = APIRouter()
 queue = QueueService.get_instance()

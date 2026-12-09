@@ -1,2 +1,2 @@
 include README.md
-recursive-include sentinel_core/static *
+recursive-include antilogix/static *

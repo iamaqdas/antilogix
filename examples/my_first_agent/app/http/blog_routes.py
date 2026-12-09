@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from sentinel_core.http.controllers import BaseController
+from antilogix.http.controllers import BaseController
 from app.agents.writer import ContentWriterAgent
 from pydantic import BaseModel
 

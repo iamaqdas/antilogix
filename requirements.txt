@@ -49,7 +49,7 @@ qdrant-client==1.16.2
 requests==2.32.5
 rich==14.3.1
 rsa==4.9.1
-# Editable install with no version control (sentinel_core==0.1.0)
+# Editable install with no version control (antilogix==0.1.0)
 -e d:\projects\sentinel
 shellingham==1.5.4
 six==1.17.0

@@ -7,9 +7,9 @@ long_description = (this_directory / "README.md").read_text(encoding="utf-8")
 
 # 2. Setup the package
 setup(
-    name="anti_sentinel",
-    version="0.1.0",
-    packages=find_packages(),
+    name="antilogix",
+    version="0.2.2",
+    packages=find_packages(exclude=["tests", "tests.*", "examples", "examples.*"]),
     include_package_data=True,
     install_requires=[
         "typer",
@@ -17,7 +17,9 @@ setup(
         "fastapi",
         "uvicorn",
         "openai",
+        "httpx",
         "pyyaml",
+        "PyJWT[crypto]",
         "python-dotenv",
         "mem0ai",
         "qdrant-client", # Needed for local vector store
@@ -30,4 +32,9 @@ setup(
     ],
     long_description=long_description,
     long_description_content_type="text/markdown",
+    entry_points={
+        'console_scripts': [
+            'antilogix=antilogix.cli:app',
+        ],
+    },
 )

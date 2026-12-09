@@ -1,6 +1,6 @@
 from fastapi import APIRouter
-from sentinel_core.http.controllers import BaseController
-from sentinel_core.services.queue import QueueService
+from antilogix.http.controllers import BaseController
+from antilogix.services.queue import QueueService
 from pydantic import BaseModel
 
 router = APIRouter()

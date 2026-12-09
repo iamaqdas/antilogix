@@ -1,4 +1,4 @@
-from sentinel_core.agents.base import BaseAgent
+from antilogix.agents.base import BaseAgent
 
 class ResearcherAgent(BaseAgent):
     def _set_system_prompt(self, context_notes=None):

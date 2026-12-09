@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from sentinel_core.http.controllers import BaseController
+from antilogix.http.controllers import BaseController
 from app.workflows.news_flow import run_news_pipeline
 from pydantic import BaseModel
 

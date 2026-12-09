@@ -1,0 +1,22 @@
+app_name: "My First Agent"
+
+plugins:
+  autoload: true
+
+runtime:
+  max_turns: 5
+
+auth:
+  enabled: false
+
+llm:
+  provider: "gemini"
+  api_key: "AIzaSyAPqfZih840oHrGMferz4VBCZ1JTJG_mkY"
+  base_url: "https://generativelanguage.googleapis.com/v1beta/openai/" # Gemini OpenAI-Compat URL
+  model: "gemini-2.5-flash"
+server:
+  host: "127.0.0.1"
+  port: 8000
+memory:
+  provider: "mem0"
+  user_id: "global_test_user"
