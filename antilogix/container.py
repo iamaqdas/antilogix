@@ -2,7 +2,18 @@ from typing import Dict, Any
 import os
 from .interfaces import BaseLLMProvider, BaseMemoryStore
 
-SUPPORTED_LLM_PROVIDERS = ["openai", "ollama", "groq", "deepseek", "gemini", "claude"]
+SUPPORTED_LLM_PROVIDERS = [
+    "openai",
+    "ollama",
+    "groq",
+    "deepseek",
+    "gemini",
+    "google",
+    "claude",
+    "anthropic",
+    "openai_compatible",
+    "custom",
+]
 
 class ServiceContainer:
     _instance = None
@@ -33,17 +44,13 @@ class ServiceContainer:
         Determines which adapter to load based on the YAML config.
         """
         llm_config = config_data.get("llm", {})
-        provider_type = llm_config.get("provider", "openai")
-        
-        # LOGIC: Current support is mainly via the OpenAI Adapter
-        # because it is the industry standard for connection.
+        provider_type = (llm_config.get("provider") or "openai").lower()
+
         if provider_type in SUPPORTED_LLM_PROVIDERS:
-            from .adapters.openai_adapter import OpenAIAdapter
-            
-            # We pass the whole config section so the adapter can extract what it needs
-            adapter = OpenAIAdapter(llm_config)
+            from .adapters import create_llm_adapter
+
+            adapter = create_llm_adapter(llm_config)
             self.register_llm(adapter)
-            
         else:
             print(f"⚠️ Warning: Unknown LLM provider '{provider_type}'")
 

@@ -29,7 +29,7 @@ Built on top of **FastAPI** and **Uvicorn**, Antilogix provides a structured "fr
 ## 🚀 Key Features
 
 - **⚡ Async-First Core:** Non-blocking I/O ensures your API stays responsive even while LLMs are thinking.
-- **🧠 Universal LLM Adapter:** Switch between **Google Gemini**, **OpenAI**, or **Ollama** just by changing a config file.
+- **🧠 Universal LLM Adapters:** Switch between **OpenAI** (Chat Completions & Responses API), **Google Gemini** (`google-genai` SDK), **Groq**, **Anthropic Claude** (Messages API), **DeepSeek**, or **Ollama** just by changing a config file.
 - **💾 Smart Memory:** Integrated **Mem0** support (Cloud & Local) gives agents long-term memory of user preferences.
 - **🔌 Auto-Routing:** File-based routing system. Create a file in `app/http/` and it automatically becomes an API endpoint.
 - **🛠️ Tool System:** Turn any Python function into a tool the Agent can "use" (e.g., get_weather, search_db).
@@ -83,6 +83,8 @@ Create a `.env` file in the root directory:
 # --- LLM Keys (Choose one) ---
 OPENAI_API_KEY=sk-...
 GEMINI_API_KEY=AIza...
+GROQ_API_KEY=gsk_...
+ANTHROPIC_API_KEY=sk-ant-...
 
 # --- Memory Key (Optional but recommended) ---
 # Get free key at [https://mem0.ai](https://mem0.ai)
@@ -152,8 +154,10 @@ debug: true
 
 # --- Brain (LLM) ---
 llm:
-  provider: "gemini"  # Options: "openai", "gemini"
-  model: "gemini-1.5-flash"
+  provider: "gemini"  # Options: "openai", "gemini", "groq", "claude", "ollama", "deepseek"
+  model: "gemini-2.5-flash"
+  # api_mode: "auto"  # OpenAI only: "auto", "chat_completions", or "responses"
+  # reasoning_effort: "medium"  # Optional for reasoning models (o3, o4-mini, gpt-5, etc.)
   # Base URL is optional, used for proxies or OpenAI-compatible endpoints
   # base_url: "..."
 

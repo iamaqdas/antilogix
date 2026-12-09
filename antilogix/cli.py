@@ -41,9 +41,10 @@ runtime:
 #   public_paths: ["/health", "/docs", "/openapi.json"]
 
 llm:
-  provider: "openai"
+  provider: "openai"  # Options: "openai", "gemini", "groq", "claude", "ollama", "deepseek"
   model: "gpt-4o"
   temperature: 0.7
+  # api_mode: "auto"  # For OpenAI: "auto", "chat_completions", or "responses"
 """
 
 # --- CRITICAL FIX: THE CALLBACK ---
@@ -78,7 +79,13 @@ def new(project_name: str):
 
     # Create root files
     create_file(base_path / "antilogix.yaml", DEFAULT_CONFIG_YAML.format(project_name=project_name))
-    create_file(base_path / ".env", "OPENAI_API_KEY=your_key_here")
+    create_file(
+        base_path / ".env",
+        "OPENAI_API_KEY=your_key_here\n"
+        "# GEMINI_API_KEY=your_key_here\n"
+        "# GROQ_API_KEY=your_key_here\n"
+        "# ANTHROPIC_API_KEY=your_key_here\n",
+    )
 
     import antilogix
     # We navigate to antilogix/static/docs

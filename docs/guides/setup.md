@@ -38,9 +38,11 @@ debug: true
 
 # Brain Configuration (LLM)
 llm:
-  provider: "openai"  # Options: "openai", "gemini", "ollama"
+  provider: "openai"  # Options: "openai", "gemini", "groq", "claude", "ollama", "deepseek"
   model: "gpt-4o"
   temperature: 0.7
+  # api_mode: "auto" # Optional for OpenAI: "auto", "chat_completions", or "responses"
+  # reasoning_effort: "medium" # Optional for reasoning models (o3, o4-mini, gpt-5, groq qwen3)
   # base_url: "..." # Optional: For local LLMs or proxies
 
 # Memory Configuration
@@ -61,6 +63,12 @@ OPENAI_API_KEY=sk-proj-...
 
 # Google Gemini Key
 GEMINI_API_KEY=AIzaSy...
+
+# Groq Key
+GROQ_API_KEY=gsk_...
+
+# Anthropic Claude Key
+ANTHROPIC_API_KEY=sk-ant-...
 
 # Mem0 Key (Optional - for long-term memory)
 MEM0_API_KEY=m0-xxx...
