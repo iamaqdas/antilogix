@@ -23,6 +23,7 @@ nav:
       - Creating Agents: guides/agents.md
       - Using Memory: guides/memory.md
       - Async & Queues: guides/async.md
+      - Authentication: guides/auth.md
   - API Reference:
       - Base Agent: reference/agents.md
       - Workflows: reference/workflows.md

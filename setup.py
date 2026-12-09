@@ -18,6 +18,7 @@ setup(
         "uvicorn",
         "openai",
         "pyyaml",
+        "PyJWT[crypto]",
         "python-dotenv",
         "mem0ai",
         "qdrant-client", # Needed for local vector store

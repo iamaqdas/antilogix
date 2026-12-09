@@ -31,6 +31,15 @@ plugins:
 runtime:
   max_turns: 5
 
+# Auth is off by default. Set enabled: true and pick a provider.
+# oidc / oauth / keycloak / okta share the same OpenID Connect provider.
+# auth:
+#   enabled: true
+#   provider: keycloak
+#   issuer: "https://keycloak.example.com/realms/myrealm"
+#   audience: "antilogix"
+#   public_paths: ["/health", "/docs", "/openapi.json"]
+
 llm:
   provider: "openai"
   model: "gpt-4o"

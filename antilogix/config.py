@@ -2,9 +2,23 @@ import yaml
 import os
 from typing import Dict, Any
 
+DEFAULT_PUBLIC_PATHS = [
+    "/health",
+    "/docs",
+    "/openapi.json",
+    "/redoc",
+    "/dashboard",
+    "/framework-docs",
+]
+
 DEFAULTS: Dict[str, Any] = {
     "plugins": {"autoload": True},
     "runtime": {"max_turns": 5},
+    "auth": {
+        "enabled": False,
+        "provider": "oidc",
+        "public_paths": list(DEFAULT_PUBLIC_PATHS),
+    },
 }
 
 

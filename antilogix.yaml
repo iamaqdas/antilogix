@@ -6,6 +6,9 @@ plugins:
 runtime:
   max_turns: 5
 
+auth:
+  enabled: false
+
 llm:
   provider: "gemini"
   api_key: "AIzaSyAPqfZih840oHrGMferz4VBCZ1JTJG_mkY"

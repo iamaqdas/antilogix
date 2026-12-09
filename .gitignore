@@ -16,6 +16,7 @@ dist/
 # We ignore the baked HTML because 'build_package.py' generates it
 antilogix/static/docs/
 antilogix_metrics.db
+examples/market_desk/data/
 
 # --- Documentation ---
 # Ignore the generated site, keep the source 'docs/'

@@ -23,6 +23,7 @@ from antilogix.http.app_factory import AppFactory
 from antilogix.http.router import register_routes
 from antilogix.services.metrics import MetricsService
 from antilogix.http.middleware import AntilogixMetricsMiddleware
+from antilogix.http.auth_middleware import AntilogixAuthMiddleware
 from antilogix.http.dashboard import router as dashboard_router
 from antilogix.core.lifecycle import LifecycleManager
 
@@ -46,6 +47,16 @@ class AntilogixApp:
         self.metrics_service = MetricsService.get_instance()
 
         self.http_app = AppFactory.create_app(self.settings, lifespan=self.lifespan)
+
+        from antilogix.auth.loader import build_auth
+        self.auth_provider = build_auth(self.settings)
+        if self.auth_provider is not None:
+            auth_config = self.settings.get("auth") or {}
+            self.http_app.add_middleware(
+                AntilogixAuthMiddleware,
+                provider=self.auth_provider,
+                public_paths=auth_config.get("public_paths"),
+            )
 
         self.http_app.add_middleware(AntilogixMetricsMiddleware)
         self.http_app.include_router(dashboard_router)
